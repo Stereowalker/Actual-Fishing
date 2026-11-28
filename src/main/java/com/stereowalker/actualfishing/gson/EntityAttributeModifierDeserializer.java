@@ -7,8 +7,8 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import com.stereowalker.unionlib.util.VersionHelper;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 
@@ -26,7 +26,7 @@ public class EntityAttributeModifierDeserializer implements JsonDeserializer<Att
         JsonElement amount = getJsonElement(jsonObject, JSON_AMOUNT_KEY, "Entity Attribute Modifier requires an amount!");
         JsonElement operation = getJsonElement(jsonObject, JSON_OPERATION_KEY, "Entity Attribute Modifier requires an operation!");
 
-        return new AttributeModifier(VersionHelper.toLoc(id.getAsString()), amount.getAsFloat(), AttributeModifier.Operation.valueOf(operation.getAsString().toUpperCase()));
+        return new AttributeModifier(Identifier.parse(id.getAsString()), amount.getAsFloat(), AttributeModifier.Operation.valueOf(operation.getAsString().toUpperCase()));
     }
 
     private JsonElement getJsonElement(JsonObject jsonObject, String jsonNameKey, String s) {
