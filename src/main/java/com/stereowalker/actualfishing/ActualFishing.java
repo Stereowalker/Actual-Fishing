@@ -4,33 +4,23 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.stereowalker.actualfishing.compat.CuriosCompat;
-import com.stereowalker.unionlib.api.collectors.InsertCollector;
-import com.stereowalker.unionlib.api.collectors.ReloadListeners;
-import com.stereowalker.unionlib.mod.MinecraftMod;
-import com.stereowalker.unionlib.mod.ServerSegment;
-import com.stereowalker.unionlib.util.ModHelper;
-import com.stereowalker.unionlib.util.RegistryHelper;
-import com.stereowalker.unionlib.util.VersionHelper;
-import com.stereowalker.unionlib.world.entity.AccessorySlot;
-import com.stereowalker.unionlib.world.item.AccessoryItem;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.ItemStack;
 
-public class ActualFishing extends MinecraftMod {
+public class ActualFishing implements ModInitializer {
 	public static final Logger LOGGER = LogManager.getLogger();
 
 	public static ActualFishing instance;
-	public ActualFishing() 
-	{
-		super("actuallyfishing", () -> new ActuallyFishingClientSegment(), () -> new ServerSegment());
+	public ActualFishing() {
 		instance = this;
 	}
 	
 	@Override
-	public void onModConstruct() {
-		if (ModHelper.isCuriosLoaded()) {
+	public void onInitialize() {
+		if (FabricLoader.getInstance().isModLoaded("curios")) {
 			
 //			MinecraftForge.EVENT_BUS.addListener((Consumer<ItemFishedEvent>)event->{
 //				if (event.getHookEntity() instanceof ModdedHook hook && hook.isHookingFish()) {
@@ -44,14 +34,6 @@ public class ActualFishing extends MinecraftMod {
 		}
 	}
 	
-	@Override
-	public void registerServerRelaodableResources(ReloadListeners reloadListener) {
-	}
-
-	@Override
-	public void registerInserts(InsertCollector collector) {
-	}
-
 	/**
 	 * Returns an {@link Identifier} namespaced with this mod's modid ("tiered").
 	 *
@@ -59,19 +41,6 @@ public class ActualFishing extends MinecraftMod {
 	 * @return  Identifier created with a namespace of this mod's modid ("tiered") and provided path
 	 */
 	public static Identifier id(String path) {
-		return VersionHelper.toLoc("actuallyfishing", path);
-	}
-
-	public static boolean isPreferredAccessorySlot(ItemStack stack, AccessorySlot slot) {
-		if(stack.getItem() instanceof AccessoryItem) {
-			AccessoryItem item = (AccessoryItem) stack.getItem();
-			return item.getAccessorySlots().contains(slot);
-		}
-
-		return false;
-	}
-
-	public static boolean isPreferredCurioSlot(ItemStack stack, String slot) {
-		return stack.is(TagKey.create(RegistryHelper.itemKey(), VersionHelper.toLoc("curios", slot)));
+		return Identifier.fromNamespaceAndPath("actuallyfishing", path);
 	}
 }

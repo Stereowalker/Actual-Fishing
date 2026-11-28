@@ -90,7 +90,7 @@ public class LookForHookGoal extends Goal {
         this.pz = this.fishHook.getZ();
         if (mob instanceof LurableFish fish && fishHook instanceof ModdedHook hook) {
         	float odds = hook.oddsToBite();
-        	if (mob.level().getDayTime() % 24000 > 18000) odds -= .3f;
+        	if (mob.level().getDefaultClockTime() % 24000 > 18000) odds -= .3f;
         	odds = Mth.clamp(odds, 0, 1);
         	if (this.mob.level().getRandom().nextFloat() < odds) {
         		fish.setWillBite(LureState.WILL_BITE);
