@@ -28,9 +28,9 @@
 
   "depends": {
     "fabricloader": [">=${loader_version_min}", "<${loader_version_max}"],
-    "fabric": "*",
+    "fabric-api": "*",
     "minecraft": [">=${minecraft_version_min}", "<${minecraft_version_max}"],
-    "java": ">=17"
+    "java": ">=25"
   },
   "accessWidener": "${mod_id}.accesswidener",
   "suggests": {

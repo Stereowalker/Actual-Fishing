@@ -98,6 +98,6 @@ task uploadToAllSitesAndMaven {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-    it.options.release = 21
+    it.options.release = 25
     options.compilerArgs += ['-parameters']
 }

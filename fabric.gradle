@@ -1,7 +1,6 @@
-project.ext._mod_jar = remapJar
+project.ext._mod_jar = jar
 
 loom {
-	mixin.defaultRefmapName.set("${_mod_id}.refmap.json")
 	accessWidenerPath = file("src/main/resources/${project._mod_id}.accesswidener")
 	runs {
 		client {runDir "run/${project._loader}-Client"}
@@ -11,12 +10,23 @@ loom {
 
 java {
 	withSourcesJar()
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
 	from("LICENSE") {
 		rename { "${it}_${inputs.properties.archivesName}"}
+	}
+}
+
+// Loom restricts org.lwjgl to Maven Central, but newer Minecraft versions request Mojang's custom
+// "-mojang" LWJGL builds, which only live on libraries.minecraft.net. Fall back to the upstream
+// release of the same LWJGL version so the dependency resolves.
+configurations.configureEach {
+	resolutionStrategy.eachDependency { details ->
+		if (details.requested.group == "org.lwjgl" && details.requested.version?.contains("-mojang")) {
+			details.useVersion(details.requested.version.substring(0, details.requested.version.indexOf("-mojang")))
+		}
 	}
 }
